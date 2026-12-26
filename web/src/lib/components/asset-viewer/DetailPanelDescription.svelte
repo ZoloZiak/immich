@@ -47,7 +47,19 @@
       })}
     />
   </section>
-{:else if description}
+{/if}
+{#if forgeBlocks.length > 0}
+  <section class="mt-6 px-4" data-testid="forge-metadata">
+    <h3 class="mb-2 text-sm font-semibold tracking-wide text-gray-500 uppercase dark:text-gray-400">Forge</h3>
+    {#each forgeBlocks as block (block.label)}
+      <div class="mb-3">
+        <span class="text-xs font-semibold text-immich-primary dark:text-immich-dark-primary">{block.label}</span>
+        <p class="w-full text-sm wrap-break-word whitespace-pre-line text-black dark:text-white">{block.text}</p>
+      </div>
+    {/each}
+  </section>
+{/if}
+{#if !isOwner && description}
   <section class="mt-6 px-4">
     <p class="w-full text-base wrap-break-word whitespace-pre-line text-black dark:text-white">{description}</p>
   </section>

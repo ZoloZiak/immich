@@ -84,7 +84,7 @@ const AdminConfigIntegrityJobSchema = z
   .meta({ id: 'AdminConfigIntegrityJobDto' });
 
 const AdminConfigJobSettingsSchema = z
-  .object({ concurrency: z.int().min(1).describe('Concurrency') })
+  .object({ concurrency: z.int().min(0) // ronin fork: 0 pauses the queue (e.g. no thumbnails).describe('Concurrency') })
   .meta({ id: 'AdminConfigJobSettingsDto' });
 
 const AdminConfigMachineLearningTaskSchema = z.object({

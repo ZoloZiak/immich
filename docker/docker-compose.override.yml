@@ -1,0 +1,14 @@
+services:
+  immich-server:
+    ports: !override
+      - "127.0.0.1:2283:2283"
+    volumes:
+      - /Users/apple/Drives/GoogleDrive/GooglePhotos-forge:/external/forge:ro
+  immich-machine-learning:
+    profiles: ["ml"]
+  database:
+    volumes: !override
+      - immich-db:/var/lib/postgresql
+volumes:
+  immich-db:
+  immich-library:
